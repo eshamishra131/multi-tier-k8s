@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mysql-allow-api-only
+  namespace: multitier
+spec:
+  podSelectors:
+    matchLabels:
+      app: mysql
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+      - podSelectors:
+          matchLabels:
+            app: api
+      ports:
+        - port: 3306

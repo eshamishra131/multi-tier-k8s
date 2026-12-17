@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: multitier
+data:
+  DB_HOST: "mysql"
+  DB_NAME: "appdb"
+  APP_ENV: "dev"
